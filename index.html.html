@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Saringan Calon PMS E9</title>
+  <style>
+    :root{--bg:#f4f7fb;--panel:#fff;--panel2:#f8fafc;--text:#0f172a;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primarySoft:#dbeafe;--success:#059669;--successSoft:#d1fae5;--warning:#d97706;--warningSoft:#fef3c7;--danger:#dc2626;--dangerSoft:#fee2e2;--shadow:0 10px 30px rgba(15,23,42,.08)}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(180deg,#f8fbff 0%,var(--bg) 100%);color:var(--text)}
+    .container{width:min(1440px,calc(100vw - 32px));margin:24px auto 48px}
+    .topbar,.grid-main,.bottom-grid{display:grid;gap:20px}.topbar{grid-template-columns:1.6fr .9fr;margin-bottom:20px}.grid-main{grid-template-columns:1.5fr .9fr;margin-bottom:20px}.bottom-grid{grid-template-columns:1.15fr .85fr}
+    .hero,.summary-card,.card{background:var(--panel);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow)}
+    .hero{padding:28px;background:radial-gradient(circle at top right,rgba(37,99,235,.08),transparent 35%),var(--panel)}
+    .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--primary)}
+    .hero h1{margin:8px 0;font-size:34px;line-height:1.1}.hero p,.card-subtitle,.summary-card .note{color:var(--muted);line-height:1.6}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:var(--panel2);color:var(--muted);border:1px solid var(--line);font-size:13px;font-weight:600}
+    .summary-card{padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+    .summary-card .label,.metric .label{font-size:13px;color:var(--muted);font-weight:600}.summary-card .value{font-size:28px;font-weight:800;margin-top:6px}
+    .metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:20px}.metric{padding:20px}.metric .number{font-size:34px;font-weight:800;margin-top:10px}.metric .sub{font-size:13px;color:var(--muted);margin-top:6px}
+    .card{padding:22px}.card-header{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}.card-title{font-size:22px;font-weight:800;margin:0}
+    .toolbar{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px;padding:14px;background:var(--panel2);border:1px solid var(--line);border-radius:18px}
+    .toolbar .field{display:flex;flex-direction:column;gap:6px;min-width:180px}.toolbar label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+    .toolbar select,.toolbar input{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:14px;color:var(--text)}
+    .toolbar button{align-self:end;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
+    table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+    th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+    .rank-badge{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;font-weight:800;background:var(--primarySoft);color:var(--primary)}
+    .status{display:inline-flex;align-items:center;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;border:1px solid transparent;white-space:nowrap}
+    .shortlist{background:var(--successSoft);color:var(--success);border-color:#a7f3d0}.reserve{background:var(--warningSoft);color:var(--warning);border-color:#fde68a}.reject{background:var(--dangerSoft);color:var(--danger);border-color:#fecaca}
+    .status-bars,.candidate-list,.decision-panel,.final-table{display:grid;gap:16px}.bar-wrap{display:grid;gap:8px}.bar-label,.score-head{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+    .bar-track,.score-track{height:12px;border-radius:999px;background:#e5e7eb;overflow:hidden}.bar-fill,.score-fill{height:100%;border-radius:999px}
+    .fill-success{background:linear-gradient(90deg,#10b981,#34d399)}.fill-warning{background:linear-gradient(90deg,#f59e0b,#fbbf24)}.fill-danger{background:linear-gradient(90deg,#ef4444,#f87171)}
+    .recommend-box,.mini-card,.candidate-item,.decision-box,.final-row{padding:16px;border-radius:18px;background:var(--panel2);border:1px solid var(--line)}
+    .score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.mini-card h4,.candidate-top h4,.decision-box h4{margin:0 0 4px;font-size:16px}.mini-card .meta,.candidate-top .meta{color:var(--muted);font-size:13px;margin-bottom:12px}
+    .score-line{margin-bottom:10px}.score-fill{background:linear-gradient(90deg,#2563eb,#60a5fa)}.candidate-top{display:flex;justify-content:space-between;gap:14px;margin-bottom:12px}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.list-title{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;font-weight:800}.good{color:var(--success)}.bad{color:var(--danger)}
+    ul.clean,.recommend-box ul{margin:0;padding-left:18px;color:var(--muted);line-height:1.6;font-size:14px}.decision-1{background:linear-gradient(180deg,#ecfdf5,#f8fffb);border-color:#bbf7d0}.decision-2{background:linear-gradient(180deg,#fffbeb,#fffef8);border-color:#fde68a}.decision-3{background:linear-gradient(180deg,#eff6ff,#fbfdff);border-color:#bfdbfe}
+    .final-row{display:flex;justify-content:space-between;gap:16px}.final-row .key{color:var(--muted);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.08em}.final-row .val{text-align:right;font-weight:700;max-width:70%}
+    .empty-state{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px;background:#fff}
+    @media (max-width:1180px){.topbar,.grid-main,.bottom-grid,.score-grid,.metrics{grid-template-columns:1fr}}
+    @media (max-width:760px){.container{width:min(100vw - 20px,100%)}.hero h1{font-size:28px}.two-col{grid-template-columns:1fr}.card,.hero,.summary-card{padding:18px}th:nth-child(5),td:nth-child(5){display:none}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="topbar">
+      <div class="hero">
+        <div class="eyebrow">Analytics Dashboard</div>
+        <h1>Dashboard Saringan Calon PMS E9 NBDAC</h1>
+        <p>Dashboard analitik profesional untuk menilai 10 calon berdasarkan matriks pemarkahan formal merangkumi kelayakan akademik, Python atau R, Power BI, pengetahuan sains data, pengalaman analisis data, pemikiran analitikal dan kesesuaian keseluruhan.</p>
+        <div class="hero-meta">
+          <span class="pill">Jabatan Perangkaan Malaysia</span>
+          <span class="pill">2 jawatan dibuka</span>
+          <span class="pill">MySTEP • Junior Executive</span>
+          <span class="pill">Skor maksimum: 35</span>
+        </div>
+      </div>
+      <div class="summary-card">
+        <div><div class="label">Cadangan panel</div><div class="value">Temuduga 3 calon utama</div></div>
+        <div class="note">Disyorkan menjemput <strong>Nurill Nabilla binti Haslin</strong>, <strong>Mohd Hafiz bin Sari Wana</strong>, dan <strong>Mat Saufi bin Mat Yaacob</strong> untuk temuduga seterusnya.</div>
+      </div>
+    </section>
+    <section class="metrics" id="metrics"></section>
+    <section class="grid-main">
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">Ranking calon</h2><div class="card-subtitle">Susunan berdasarkan jumlah skor dan kesesuaian keseluruhan</div></div></div>
+        <div class="toolbar">
+          <div class="field"><label for="statusFilter">Filter status</label><select id="statusFilter"><option value="Semua">Semua</option><option value="Shortlist Utama">Shortlist Utama</option><option value="Simpanan">Simpanan</option><option value="Tidak Shortlist">Tidak Shortlist</option></select></div>
+          <div class="field"><label for="minScore">Skor minimum</label><select id="minScore"><option value="0">0</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option></select></div>
+          <div class="field"><label for="searchBox">Cari calon</label><input id="searchBox" type="text" placeholder="Taip nama calon..." /></div>
+          <div class="field"><label for="sortBy">Susun ikut</label><select id="sortBy"><option value="rank">Rank asal</option><option value="scoreDesc">Skor tertinggi</option><option value="scoreAsc">Skor terendah</option><option value="nameAsc">Nama A-Z</option></select></div>
+          <button id="resetBtn">Reset</button>
+        </div>
+        <div style="overflow:auto;"><table><thead><tr><th>Rank</th><th>Calon</th><th>Skor</th><th>Status</th><th>Ringkasan cadangan</th></tr></thead><tbody id="rankingBody"></tbody></table></div>
+        <div id="rankingEmpty" class="empty-state" style="display:none;">Tiada calon sepadan dengan penapis semasa.</div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">Pecahan status</h2><div class="card-subtitle">Komposisi keputusan saringan</div></div></div>
+        <div class="status-bars" id="statusBars"></div>
+        <div class="recommend-box"><strong>Syor tindakan panel</strong><ul><li>Temuduga teknikal mendalam untuk 2 calon teratas.</li><li>Uji hands-on Power BI dan R/Python dalam bentuk tugasan mini.</li><li>Nilaikan calon ketiga berdasarkan kesesuaian domain dan konteks DOSM.</li></ul></div>
+      </div>
+    </section>
+    <section class="card"><div class="card-header"><div><h2 class="card-title">Skor Top 3 mengikut kriteria</h2><div class="card-subtitle">Visualisasi skor calon terbaik pada skala 1 hingga 5</div></div></div><div class="score-grid" id="scoreGrid"></div></section>
+    <section class="bottom-grid">
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">Kekuatan dan jurang calon</h2><div class="card-subtitle">Sorotan utama untuk pertimbangan panel</div></div></div>
+        <div class="candidate-list" id="candidateList"></div>
+        <div id="candidateEmpty" class="empty-state" style="display:none;">Tiada rekod untuk dipaparkan.</div>
+      </div>
+      <div class="decision-panel">
+        <div class="card">
+          <div class="card-header"><div><h2 class="card-title">Ringkasan cadangan temuduga</h2><div class="card-subtitle">Cadangan khusus untuk panel penilai</div></div></div>
+          <div class="decision-box decision-1"><h4>1. Nurill Nabilla binti Haslin</h4><p>Keutamaan tertinggi. Uji keupayaan membina dashboard Power BI, data cleaning, serta menerangkan bagaimana insight diterjemahkan kepada keputusan perniagaan atau operasi.</p></div>
+          <div class="decision-box decision-2" style="margin-top:14px;"><h4>2. Mohd Hafiz bin Sari Wana</h4><p>Fokus pada statistik gunaan, penggunaan R secara praktikal, dan kadar kebolehsuaian calon untuk menguasai Power BI dalam masa singkat.</p></div>
+          <div class="decision-box decision-3" style="margin-top:14px;"><h4>3. Mat Saufi bin Mat Yaacob</h4><p>Sesuai jika organisasi menghargai pengalaman data dalam ekosistem DOSM. Soalan temuduga perlu mengesahkan keupayaan tools teknikal yang tidak jelas dalam resume.</p></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><h2 class="card-title">Keputusan akhir dicadangkan</h2><div class="card-subtitle">Ringkasan ringkas untuk pembentangan panel</div></div></div>
+          <div class="final-table">
+            <div class="final-row"><div class="key">Temuduga wajib</div><div class="val">Nurill Nabilla binti Haslin, Mohd Hafiz bin Sari Wana</div></div>
+            <div class="final-row"><div class="key">Temuduga bersyarat</div><div class="val">Mat Saufi bin Mat Yaacob</div></div>
+            <div class="final-row"><div class="key">Calon simpanan</div><div class="val">Muhammad Syafiq Azhadbin Sha’fie, Nik Nor Ashikin binti Nik Amran</div></div>
+            <div class="final-row"><div class="key">Tidak diteruskan</div><div class="val">Calon lain kerana jurang teknikal atau syarat minimum</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    const candidates = [
+      {rank:1,name:'Nurill Nabilla binti Haslin',total:28,status:'Shortlist Utama',statusClass:'shortlist',recommendation:'Sangat disyorkan untuk temuduga',strengths:['Ijazah Computer Science','Pengalaman Business Analyst','Pensijilan Power BI','Kemahiran data analysis, BI, database dan data cleansing'],gaps:['Python atau R tidak dinyatakan secara eksplisit','Lebih jelas pada business analysis berbanding data science hands-on'],scores:{'Kelayakan akademik':5,'Python / R':1,'Power BI':5,'Pengetahuan sains data':4,'Pengalaman analisis data':4,'Pemikiran analitikal':4,'Kesesuaian keseluruhan':5}},
+      {rank:2,name:'Mohd Hafiz bin Sari Wana',total:22,status:'Shortlist Utama',statusClass:'shortlist',recommendation:'Disyorkan untuk temuduga teknikal',strengths:['Latar Actuarial Science and Finance','Strong proficiency in R untuk analisis statistik','Asas kuantitatif yang baik','Pemikiran analitikal kukuh'],gaps:['Tiada bukti Power BI','Pengalaman kerja data profesional masih terhad'],scores:{'Kelayakan akademik':4,'Python / R':4,'Power BI':1,'Pengetahuan sains data':3,'Pengalaman analisis data':2,'Pemikiran analitikal':4,'Kesesuaian keseluruhan':4}},
+      {rank:3,name:'Mat Saufi bin Mat Yaacob',total:17,status:'Shortlist Utama',statusClass:'shortlist',recommendation:'Disyorkan jika utamakan pengalaman domain DOSM',strengths:['Pengalaman di Jabatan Perangkaan Malaysia','Terlibat dalam pengumpulan, pemprosesan dan penyebaran data','Faham konteks kerja kerajaan','Pengalaman data operasi relevan'],gaps:['Tiada bukti Python atau R','Tiada bukti Power BI','Bidang akademik kurang hampir kepada sains data'],scores:{'Kelayakan akademik':3,'Python / R':1,'Power BI':1,'Pengetahuan sains data':2,'Pengalaman analisis data':4,'Pemikiran analitikal':3,'Kesesuaian keseluruhan':3}},
+      {rank:4,name:'Muhammad Syafiq Azhadbin Sha’fie',total:17,status:'Simpanan',statusClass:'reserve',recommendation:'Temuduga jika syarat minimum dilonggarkan',strengths:['Asas Python dan Power BI','Latar Computer Science','Kemahiran SQL, database dan sistem','Potensi teknikal baik'],gaps:['Kelayakan Diploma, bukan Bachelor','Tahap Python dan Power BI masih basic','English dinyatakan conversational'],scores:{'Kelayakan akademik':1,'Python / R':2,'Power BI':2,'Pengetahuan sains data':3,'Pengalaman analisis data':3,'Pemikiran analitikal':4,'Kesesuaian keseluruhan':2}},
+      {rank:5,name:'Nik Nor Ashikin binti Nik Amran',total:17,status:'Simpanan',statusClass:'reserve',recommendation:'Sesuai jika perlukan calon operasi yang cepat belajar',strengths:['Pengalaman operasi yang kukuh','Exposure business intelligence','Data analysis dalam konteks komersial','Bahasa dan pengalaman memenuhi syarat'],gaps:['Tiada bukti Python atau R','Tiada bukti Power BI','Lebih operasi berbanding sains data'],scores:{'Kelayakan akademik':4,'Python / R':1,'Power BI':1,'Pengetahuan sains data':2,'Pengalaman analisis data':3,'Pemikiran analitikal':3,'Kesesuaian keseluruhan':3}},
+      {rank:6,name:'Mohamad Harith bin Jafprinin',total:18,status:'Tidak Shortlist',statusClass:'reject',recommendation:'Tidak disyorkan untuk jawatan ini',strengths:['Analisis geospatial dan GIS','Pemprosesan data spatial','Pemikiran teknikal yang baik'],gaps:['Bidang terlalu khusus','Tiada bukti Python atau R','Tiada Power BI'],scores:{'Kelayakan akademik':4,'Python / R':1,'Power BI':1,'Pengetahuan sains data':3,'Pengalaman analisis data':3,'Pemikiran analitikal':4,'Kesesuaian keseluruhan':2}},
+      {rank:7,name:'Muhammad Akmal bin Ab Samad',total:16,status:'Tidak Shortlist',statusClass:'reject',recommendation:'Tidak disyorkan untuk jawatan ini',strengths:['Latar teknikal dan operasi','Kepimpinan kuat','Pemikiran analitikal umum'],gaps:['Profil terlalu senior','Tiada bukti Python atau R','Tiada bukti Power BI','Tidak fokus pada data science'],scores:{'Kelayakan akademik':4,'Python / R':1,'Power BI':1,'Pengetahuan sains data':2,'Pengalaman analisis data':2,'Pemikiran analitikal':4,'Kesesuaian keseluruhan':2}},
+      {rank:8,name:'Nazatul Farhah binti Mohd Azlan',total:14,status:'Tidak Shortlist',statusClass:'reject',recommendation:'Sesuai untuk admin atau data support, bukan peranan ini',strengths:['Dokumentasi dan office operations','Asas analisis melalui sijil SAS','Excel dan data handling asas'],gaps:['Tiada bukti Python atau R','Tiada bukti Power BI','Pengalaman analisis data terhad'],scores:{'Kelayakan akademik':3,'Python / R':1,'Power BI':1,'Pengetahuan sains data':2,'Pengalaman analisis data':2,'Pemikiran analitikal':3,'Kesesuaian keseluruhan':2}},
+      {rank:9,name:'Mohamad Fahim bin Mohamad Ridhuan',total:10,status:'Tidak Shortlist',statusClass:'reject',recommendation:'Tidak disyorkan',strengths:['Komunikasi dan penulisan baik','Kemahiran organisasi'],gaps:['Tiada tools data analytics','Tiada Python atau R','Tiada Power BI','Bidang kurang relevan'],scores:{'Kelayakan akademik':3,'Python / R':1,'Power BI':1,'Pengetahuan sains data':1,'Pengalaman analisis data':1,'Pemikiran analitikal':2,'Kesesuaian keseluruhan':1}},
+      {rank:10,name:'Siti Nasuha binti Abdul Hadi',total:8,status:'Tidak Shortlist',statusClass:'reject',recommendation:'Tidak disyorkan',strengths:['Pengalaman clerical asas','Dokumentasi dan Excel asas'],gaps:['Tidak memenuhi syarat Bachelor','Tiada Python atau R','Tiada Power BI','Tiada pengetahuan sains data'],scores:{'Kelayakan akademik':1,'Python / R':1,'Power BI':1,'Pengetahuan sains data':1,'Pengalaman analisis data':1,'Pemikiran analitikal':2,'Kesesuaian keseluruhan':1}}
+    ];
+    const metricsEl=document.getElementById('metrics'),rankingBody=document.getElementById('rankingBody'),rankingEmpty=document.getElementById('rankingEmpty'),statusBars=document.getElementById('statusBars'),scoreGrid=document.getElementById('scoreGrid'),candidateList=document.getElementById('candidateList'),candidateEmpty=document.getElementById('candidateEmpty');
+    const statusFilter=document.getElementById('statusFilter'),minScore=document.getElementById('minScore'),searchBox=document.getElementById('searchBox'),sortBy=document.getElementById('sortBy'),resetBtn=document.getElementById('resetBtn');
+    function renderMetrics(){const metrics=[{label:'Jumlah calon',value:candidates.length,sub:'Calon dinilai'},{label:'Shortlist utama',value:candidates.filter(c=>c.status==='Shortlist Utama').length,sub:'Disyorkan ke temuduga'},{label:'Calon simpanan',value:candidates.filter(c=>c.status==='Simpanan').length,sub:'Pilihan kedua'},{label:'Tidak shortlist',value:candidates.filter(c=>c.status==='Tidak Shortlist').length,sub:'Tidak diteruskan'},{label:'Purata skor',value:(candidates.reduce((a,c)=>a+c.total,0)/candidates.length).toFixed(1),sub:'Daripada 35 markah'}];metricsEl.innerHTML='';metrics.forEach(m=>{const el=document.createElement('div');el.className='card metric';el.innerHTML=`<div class="label">${m.label}</div><div class="number">${m.value}</div><div class="sub">${m.sub}</div>`;metricsEl.appendChild(el)})}
+    function renderStatusBars(){statusBars.innerHTML='';[{label:'Shortlist Utama',value:candidates.filter(c=>c.status==='Shortlist Utama').length,cls:'fill-success'},{label:'Simpanan',value:candidates.filter(c=>c.status==='Simpanan').length,cls:'fill-warning'},{label:'Tidak Shortlist',value:candidates.filter(c=>c.status==='Tidak Shortlist').length,cls:'fill-danger'}].forEach(s=>{const percent=(s.value/candidates.length)*100;const box=document.createElement('div');box.className='bar-wrap';box.innerHTML=`<div class="bar-label"><span>${s.label}</span><span>${s.value} calon</span></div><div class="bar-track"><div class="bar-fill ${s.cls}" style="width:${percent}%"></div></div>`;statusBars.appendChild(box)})}
+    function getFilteredCandidates(){let data=[...candidates];if(statusFilter.value!=='Semua')data=data.filter(c=>c.status===statusFilter.value);data=data.filter(c=>c.total>=Number(minScore.value));if(searchBox.value.trim()){const q=searchBox.value.trim().toLowerCase();data=data.filter(c=>c.name.toLowerCase().includes(q))}if(sortBy.value==='rank')data.sort((a,b)=>a.rank-b.rank);if(sortBy.value==='scoreDesc')data.sort((a,b)=>b.total-a.total||a.rank-b.rank);if(sortBy.value==='scoreAsc')data.sort((a,b)=>a.total-b.total||a.rank-b.rank);if(sortBy.value==='nameAsc')data.sort((a,b)=>a.name.localeCompare(b.name));return data}
+    function renderRanking(filtered){rankingBody.innerHTML='';rankingEmpty.style.display=filtered.length?'none':'block';filtered.forEach(c=>{const row=document.createElement('tr');row.innerHTML=`<td><span class="rank-badge">${c.rank}</span></td><td><strong>${c.name}</strong></td><td><strong style="font-size:18px;">${c.total}</strong><div style="font-size:12px;color:var(--muted);">/ 35</div></td><td><span class="status ${c.statusClass}">${c.status}</span></td><td style="color:var(--muted);line-height:1.5;">${c.recommendation}</td>`;rankingBody.appendChild(row)})}
+    function renderTop3(){scoreGrid.innerHTML='';candidates.slice(0,3).forEach(c=>{const wrap=document.createElement('div');wrap.className='mini-card';const scoreLines=Object.entries(c.scores).map(([label,value])=>`<div class="score-line"><div class="score-head"><span>${label}</span><strong>${value}/5</strong></div><div class="score-track"><div class="score-fill" style="width:${(value/5)*100}%"></div></div></div>`).join('');wrap.innerHTML=`<h4>#${c.rank} ${c.name}</h4><div class="meta">Jumlah skor: ${c.total}/35 • ${c.status}</div>${scoreLines}`;scoreGrid.appendChild(wrap)})}
+    function renderCandidateCards(filtered){candidateList.innerHTML='';candidateEmpty.style.display=filtered.length?'none':'block';filtered.forEach(c=>{const item=document.createElement('div');item.className='candidate-item';item.innerHTML=`<div class="candidate-top"><div><h4>${c.name}</h4><div class="meta">Skor ${c.total}/35</div></div><span class="status ${c.statusClass}">${c.status}</span></div><div class="two-col"><div><div class="list-title good">Kekuatan</div><ul class="clean">${c.strengths.map(s=>`<li>${s}</li>`).join('')}</ul></div><div><div class="list-title bad">Jurang</div><ul class="clean">${c.gaps.map(g=>`<li>${g}</li>`).join('')}</ul></div></div>`;candidateList.appendChild(item)})}
+    function renderAll(){const filtered=getFilteredCandidates();renderRanking(filtered);renderCandidateCards(filtered)}
+    resetBtn.addEventListener('click',()=>{statusFilter.value='Semua';minScore.value='0';searchBox.value='';sortBy.value='rank';renderAll()});[statusFilter,minScore,sortBy].forEach(el=>el.addEventListener('change',renderAll));searchBox.addEventListener('input',renderAll);
+    renderMetrics();renderStatusBars();renderTop3();renderAll();
+  </script>
+</body>
+</html>
